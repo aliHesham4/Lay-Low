@@ -218,7 +218,13 @@ public class RoundManager : MonoBehaviour
         if (running.Count == 0) yield break;
         var sources = new List<AudioSource>(); var vols = new List<float>();
         foreach (MonoBehaviour mb in running)
-            foreach (AudioSource s in mb.GetComponentsInChildren<AudioSource>()) { sources.Add(s); vols.Add(s.volume); }
+        {
+            // its own sound may sit on another object (the TV speaker), so take the AudioSource fields as well as its children
+            var own = new List<AudioSource>(mb.GetComponentsInChildren<AudioSource>());
+            foreach (var f in mb.GetType().GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance))
+                if (f.FieldType == typeof(AudioSource)) { AudioSource a = f.GetValue(mb) as AudioSource; if (a != null && !own.Contains(a)) own.Add(a); }
+            foreach (AudioSource s in own) if (!sources.Contains(s)) { sources.Add(s); vols.Add(s.volume); }
+        }
         for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
         {
             for (int i = 0; i < sources.Count; i++) if (sources[i] != null) sources[i].volume = vols[i] * (1f - t / seconds);

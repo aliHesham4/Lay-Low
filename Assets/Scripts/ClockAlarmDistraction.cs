@@ -65,6 +65,7 @@ public class ClockAlarmDistraction : MonoBehaviour
         // otherwise the killer would keep trying to reach a switch behind a locked door
         if (EnvironmentalHazard.IsDangerous(turnOffPosition != null ? turnOffPosition.position : transform.position)) return;
         if (hasPlayedOnce) return;
+        if (DistractionGate.Disabled) return; // hazard night, or the round is already over
 
         // Only one distraction at a time and a break between them: try again shortly.
         if (!DistractionGate.CanStart())
@@ -124,7 +125,7 @@ public class ClockAlarmDistraction : MonoBehaviour
         }
         else if (fading)
         {
-            fadeTimer += Time.deltaTime;
+            fadeTimer += Time.unscaledDeltaTime;
             float k = Mathf.Clamp01(fadeTimer / Mathf.Max(0.01f, fadeOutTime));
             alarmAudio.volume = volume * (1f - k);
             Rattle(1f - k);

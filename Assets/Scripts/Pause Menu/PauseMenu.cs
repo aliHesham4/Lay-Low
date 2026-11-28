@@ -136,8 +136,14 @@ public class PauseMenu : MonoBehaviour
         if (human != null && KnifeHolder.IsHolder(human)) { ids.Add("goldenknife"); icons.Add(null); }
         if (hud != null) for (int i = 0; i < hud.CarriedIds.Count; i++) { ids.Add(hud.CarriedIds[i]); icons.Add(hud.CarriedIcons[i]); }
 
+        // rows sit closer together when the knife adds a 4th one, so the short sticky note still fits
+        float gap = ids.Count > 3 ? 39f : 50f;
         for (int i = 0; i < 4; i++)
         {
+            float ry = 46 + i * gap;
+            PaperUI.Place(bagIcon[i].rectTransform, 22, ry, 34, 34);
+            PaperUI.Place(bagName[i].rectTransform, 66, ry - 2, 316, 20);
+            PaperUI.Place(bagText[i].rectTransform, 66, ry + 17, 322, gap - 20);
             bool has = i < ids.Count;
             bool show = has || i < 3; // three bag slots always show; the 4th row only for the knife
             bagIcon[i].gameObject.SetActive(has && icons[i] != null);
@@ -265,7 +271,7 @@ public class PauseMenu : MonoBehaviour
         PaperUI.LetterSpacing(esc, 1f);
 
         // the night's objectives, on a cream note pinned on the right
-        RectTransform note = PaperUI.Place(PaperUI.Rect("Objectives", s), 712, 214, 410, 226);
+        RectTransform note = PaperUI.Place(PaperUI.Rect("Objectives", s), 712, 138, 410, 226);
         PaperShape paper = PaperUI.Cut(PaperUI.Torn(note, "Paper", PaperUI.Hex("fbf4e4"), PaperUI.NewsTear));
         paper.edgeColor = PaperUI.Hex("e2d3b4"); paper.Refresh();
         PaperUI.Stretch(paper.rectTransform);
@@ -283,25 +289,35 @@ public class PauseMenu : MonoBehaviour
         PaperUI.Rotate(note, 1.5f);
 
         // "Your bag": what the player carries, each item with its story
-        RectTransform bag = PaperUI.Place(PaperUI.Rect("Your Bag", s), 722, 454, 410, 252);
-        PaperShape bagPaper = PaperUI.Cut(PaperUI.Torn(bag, "Paper", PaperUI.Hex("fbf4e4"), PaperUI.CardTear));
-        bagPaper.edgeColor = PaperUI.Hex("e2d3b4"); bagPaper.Refresh();
+        // a pale yellow sticky note: clean cut edges, a slightly darker glue strip along the top,
+        // and its bottom-right corner curling up
+        RectTransform bag = PaperUI.Place(PaperUI.Rect("Your Bag", s), 724, 386, 404, 208);
+        PaperShape bagPaper = PaperUI.Torn(bag, "Paper", PaperUI.Hex("fbefb0"), new[] {
+            new Vector2(0f, 0f), new Vector2(1f, 0.005f), new Vector2(0.997f, 0.85f), new Vector2(0.92f, 1f), new Vector2(0.004f, 0.995f) });
+        bagPaper.shadow = true; bagPaper.shadowOffset = new Vector2(3f, -5f); bagPaper.shadowColor = new Color(0f, 0f, 0f, 0.4f);
+        bagPaper.edgeColor = PaperUI.Hex("e6d27a"); bagPaper.Refresh();
         PaperUI.Stretch(bagPaper.rectTransform);
+        Image glue = PaperUI.Img(bag, "Glue Strip", null, new Color(0.89f, 0.80f, 0.42f, 0.35f));
+        PaperUI.Place(glue.rectTransform, 0, 0, 404, 12);
+        PaperShape curl = PaperUI.Torn(bag, "Curl", PaperUI.Hex("ead77f"), new[] { new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 1f) });
+        curl.shadow = true; curl.shadowOffset = new Vector2(-2f, -3f); curl.shadowColor = new Color(0.25f, 0.2f, 0.05f, 0.35f); curl.Refresh();
+        RectTransform cr = curl.rectTransform;
+        cr.anchorMin = new Vector2(0.92f, 0f); cr.anchorMax = new Vector2(1f, 0.15f); cr.offsetMin = cr.offsetMax = Vector2.zero;
         TextMeshProUGUI bagTitle = PaperUI.Text(bag, "Title", "YOUR BAG", 24f, Red, true, TextAlignmentOptions.Left);
         bagTitle.font = PaperUI.Title;
-        PaperUI.Place(bagTitle.rectTransform, 26, 14, 300, 32);
+        PaperUI.Place(bagTitle.rectTransform, 22, 12, 300, 30);
         for (int i = 0; i < 4; i++)
         {
-            float ry = 52 + i * 62;
+            float ry = 46 + i * 50;
             bagIcon[i] = PaperUI.Img(bag, "Icon " + i, null);
             bagIcon[i].preserveAspect = true;
-            PaperUI.Place(bagIcon[i].rectTransform, 24, ry, 38, 38);
+            PaperUI.Place(bagIcon[i].rectTransform, 22, ry, 34, 34);
             bagName[i] = PaperUI.Text(bag, "Name " + i, "", 17f, PaperUI.Hex("2b2427"), true, TextAlignmentOptions.TopLeft);
             PaperUI.Place(bagName[i].rectTransform, 72, ry - 2, 310, 20);
             bagText[i] = PaperUI.Text(bag, "Story " + i, "", 15f, PaperUI.Hex("5e524a"), false, TextAlignmentOptions.TopLeft);
             PaperUI.Place(bagText[i].rectTransform, 72, ry + 19, 316, 36);
             bagText[i].textWrappingMode = TextWrappingModes.Normal;
-            bagText[i].enableAutoSizing = true; bagText[i].fontSizeMin = 13f; bagText[i].fontSizeMax = 15f;
+            bagText[i].enableAutoSizing = true; bagText[i].fontSizeMin = 12f; bagText[i].fontSizeMax = 15f;
         }
         PaperUI.Rotate(bag, -1f);
         return s.gameObject;

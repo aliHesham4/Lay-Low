@@ -251,6 +251,6 @@ bool NearCollectible(Vector3 p)
         // story: who has the knife (the objectives follow these)
         StoryStateManager.Instance.SetFlag("knifeTaken");
         StoryStateManager.Instance.SetFlag(h.isHumanControlled ? "grabbedKnife" : "knifeTakenByOther");
-        if (h.isHumanControlled) ItemLore.FirstPickup("goldenknife");
+        if (h.isHumanControlled) ItemLore.FirstPickup("goldenknife", knifeIcon as Texture2D);
     }
 }

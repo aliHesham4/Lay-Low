@@ -130,7 +130,7 @@ public class PlayerMarker : MonoBehaviour
             shownSpot = spot;
             if (spot != null)
             {
-                spotOutline.boundsRoot = spot.transform;
+                spotOutline.boundsRoot = spot.markerOutline != null ? spot.markerOutline : spot.transform;
                 spotOutline.extraRenderers.Clear();
                 // some spots (the fridge) keep their model outside the spot object: outline what sits right there
                 // (only meshes named like the spot, e.g. 'Fridge_Hide' -> anything under a '...fridge...' object)

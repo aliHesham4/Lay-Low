@@ -74,6 +74,7 @@ public class PianoDistraction : MonoBehaviour
         // otherwise the killer would keep trying to reach a switch behind a locked door
         if (EnvironmentalHazard.IsDangerous(turnOffPosition != null ? turnOffPosition.position : transform.position)) return;
         if (hasPlayedOnce) return;
+        if (DistractionGate.Disabled) return; // hazard night, or the round is already over
         if (!DistractionGate.CanStart()) { Invoke(nameof(TurnOn), 1f); return; }
 
         hasPlayedOnce = true;
@@ -121,7 +122,7 @@ public class PianoDistraction : MonoBehaviour
         }
         else if (fading)
         {
-            fadeTimer += Time.deltaTime;
+            fadeTimer += Time.unscaledDeltaTime;
             float k = Mathf.Clamp01(fadeTimer / Mathf.Max(0.01f, fadeOutTime));
             pianoAudio.volume = volume * (1f - k);
             if (k >= 1f) { fading = false; pianoAudio.Stop(); pianoAudio.volume = volume; }

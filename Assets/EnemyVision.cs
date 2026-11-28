@@ -638,7 +638,7 @@ public class EnemyVision : MonoBehaviour
         if (distance > viewDistance) return false;
         if (checkAngle && Vector3.Angle(transform.forward, dir) > viewAngle / 2f) return false;
 
-        if (Physics.Raycast(origin, dir.normalized, out RaycastHit hit, distance, obstacleMask))
+        if (Physics.Raycast(origin, dir.normalized, out RaycastHit hit, distance, obstacleMask, QueryTriggerInteraction.Ignore))
         {
             if (!hit.transform.IsChildOf(h.transform)) return false;
         }
@@ -690,7 +690,7 @@ public class EnemyVision : MonoBehaviour
             Vector3 dir = Quaternion.Euler(0f, currentAngle, 0f) * transform.forward;
 
             float dist = viewDistance;
-            if (Physics.Raycast(origin, dir, out RaycastHit hit, viewDistance, obstacleMask))
+            if (Physics.Raycast(origin, dir, out RaycastHit hit, viewDistance, obstacleMask, QueryTriggerInteraction.Ignore))
                 dist = hit.distance;
 
             Vector3 endPoint = origin + dir * dist;

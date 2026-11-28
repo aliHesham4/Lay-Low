@@ -5,6 +5,9 @@ using Unity.Cinemachine;
 
 public class HidingSpot : MonoBehaviour
 {
+    [Tooltip("Optional: the only model the other players' marker outlines while someone hides here (empty = everything under this spot).")]
+    public Transform markerOutline;
+
     [Header("Visual swap")]
     public GameObject normalVisual;
     public GameObject hiddenVisual;

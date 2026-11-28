@@ -12,6 +12,8 @@ public class DoorLockHolder : MonoBehaviour
     [Header("Use")]
     public Key useKey = Key.E;
     public float cursorSize = 70f;
+    [Tooltip("How far from a doorway the mouse can be and still pick it (fraction of the screen height).")]
+    public float snapRadius = 0.14f;
 
     [HideInInspector] public Sprite icon;
     [HideInInspector] public AudioClip slamSound;
@@ -92,6 +94,20 @@ public class DoorLockHolder : MonoBehaviour
                 float depth;
                 if (d.ScreenContains(cam, mouse, out depth) && depth < best) { best = depth; over = d; }
             }
+        // not right on a doorway: take the one whose middle is closest to the mouse on screen (within reach),
+        // so the thin doorway does not have to be hit exactly
+        if (cam != null && over == null)
+        {
+            float reach = Screen.height * snapRadius, bestPx = float.MaxValue;
+            foreach (LockableDoorway d in LockableDoorway.All)
+            {
+                if (d == null || d.IsLocked) continue;
+                Vector3 sp = cam.WorldToScreenPoint(d.Center);
+                if (sp.z <= 0f) continue;
+                float px = Vector2.Distance(mouse, new Vector2(sp.x, sp.y));
+                if (px < reach && px < bestPx) { bestPx = px; over = d; }
+            }
+        }
 
         if (over != hovered)
         {

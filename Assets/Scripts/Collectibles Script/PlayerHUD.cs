@@ -81,7 +81,7 @@ public class PlayerHUD : MonoBehaviour
         popAt[carried.Count - 1] = Time.unscaledTime;
         // the player's first pickup of each kind tells its story
         Hider owner = GetComponent<Hider>();
-        if (owner != null && owner.isHumanControlled) ItemLore.FirstPickup(id);
+        if (owner != null && owner.isHumanControlled) ItemLore.FirstPickup(id, icon);
         return true;
     }
 

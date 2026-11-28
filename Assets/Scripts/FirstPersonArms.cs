@@ -50,7 +50,7 @@ public class FirstPersonArms : MonoBehaviour
     public float poseBlendSpeed = 6f;
     [Header("Running arm swing")]
     [Tooltip("Swings per second (radians). Higher = faster pumping.")]
-    public float runSwingSpeed = 10f;
+    public float runSwingSpeed = 6f;
     [Tooltip("How far forward/back each hand swings (metres).")]
     public float runSwingForward = 0.07f;
     [Tooltip("How much a hand rises when it swings forward.")]

@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 // Round 3: BLACKOUT. The power dies a moment after the round starts: every house light goes out and only a faint
 // moonlight remains. A lamp only stutters back to life while the killer walks past it (that flicker is the only
 // clue where he is), and now and then a lamp flickers on its own (a fake-out). This round the killer's footsteps
-// are quieter, the player markers are hidden (until you are out and spectating), the AI players only know where
+// are quieter, the AI players only know where
 // he is from what they could notice themselves, fewer items lie around (no feather) and they glow faintly.
 public class BlackoutRound : MonoBehaviour
 {
@@ -118,20 +118,8 @@ public class BlackoutRound : MonoBehaviour
     // the lights are out right now
     public static bool Active { get { return powerOff && instance != null; } }
     public static float FootstepScale { get { return Active ? instance.killerFootstepVolume : 1f; } }
-    // markers show normally, or during the blackout only once you are out and spectating
-    public static bool MarkersAllowed
-    {
-        get
-        {
-            if (!Active) return true;
-            if (human == null || !human.isHumanControlled)
-            {
-                human = null;
-                foreach (Hider h in FindObjectsByType<Hider>(FindObjectsSortMode.None)) if (h.isHumanControlled) { human = h; break; }
-            }
-            return human != null && human.IsCaught;
-        }
-    }
+    // player markers show in every round, the blackout included
+    public static bool MarkersAllowed { get { return true; } }
 
     public static bool Excluded(GameObject prefab)
     {

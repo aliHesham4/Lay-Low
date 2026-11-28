@@ -149,6 +149,7 @@ public class HazardAlertUI : MonoBehaviour
     }
 
     static readonly float StampHeight = 26f * PaperUI.NormalLine + 4f + 8f;
+    const float StampScale = 0.75f; // final size of the SEALED stamp
 
     void Show(Slip s, float hideAt)
     {
@@ -191,7 +192,7 @@ public class HazardAlertUI : MonoBehaviour
         {
             float k = (Time.unscaledTime - red.shownAt - 0.2f) / 0.22f;
             float s = k <= 0f ? 0f : (k < 1f ? Mathf.Lerp(2.4f, 1f, PaperUI.EaseOut(k)) : 1f);
-            redStamp.localScale = Vector3.one * s;
+            redStamp.localScale = Vector3.one * s * StampScale;
         }
     }
 

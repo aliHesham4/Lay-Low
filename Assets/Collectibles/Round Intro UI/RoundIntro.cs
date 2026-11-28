@@ -451,7 +451,7 @@ public class RoundIntro : MonoBehaviour
     // so the recap and the next objective are read while the blind is shut
     void BuildStory()
     {
-        RectTransform strip = PaperUI.Place(PaperUI.Rect("Story", shutter), 220, 286, 840, 128);
+        RectTransform strip = PaperUI.Place(PaperUI.Rect("Story", shutter), 200, 272, 880, 156);
         storyGroup = Group(strip.gameObject);
         PaperShape paper = PaperUI.Cut(PaperUI.Torn(strip, "Paper", PaperUI.Hex("fbf4e4"), PaperUI.NewsTear));
         paper.edgeColor = PaperUI.Hex("e2d3b4"); paper.Refresh();
@@ -459,13 +459,13 @@ public class RoundIntro : MonoBehaviour
         PaperUI.Rotate(strip, -0.8f);
 
         recapText = PaperUI.Text(strip, "Recap", "", 20f, PaperUI.Hex("2b2427"), false, TextAlignmentOptions.Center);
-        PaperUI.Place(recapText.rectTransform, 30, 18, 780, 44);
+        PaperUI.Place(recapText.rectTransform, 30, 16, 820, 70);
         recapText.textWrappingMode = TextWrappingModes.Normal;
-        recapText.enableAutoSizing = true; recapText.fontSizeMin = 16f; recapText.fontSizeMax = 26f;
+        recapText.enableAutoSizing = true; recapText.fontSizeMin = 18f; recapText.fontSizeMax = 32f;
 
-        objectiveText = PaperUI.Text(strip, "Objective", "", 21f, PaperUI.Hex("2b2427"), true, TextAlignmentOptions.Center);
-        PaperUI.Place(objectiveText.rectTransform, 30, 70, 780, 40);
-        objectiveText.enableAutoSizing = true; objectiveText.fontSizeMin = 16f; objectiveText.fontSizeMax = 26f;
+        objectiveText = PaperUI.Text(strip, "Objective", "", 28f, PaperUI.Hex("2b2427"), true, TextAlignmentOptions.Center);
+        PaperUI.Place(objectiveText.rectTransform, 30, 94, 820, 48);
+        objectiveText.enableAutoSizing = true; objectiveText.fontSizeMin = 18f; objectiveText.fontSizeMax = 31f;
     }
 
     void SetStory(int round)

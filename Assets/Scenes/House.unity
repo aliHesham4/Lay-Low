@@ -3052,6 +3052,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b653c9cf66ee5804fa9ec2fe80fff71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  markerOutline: {fileID: 0}
   normalVisual: {fileID: 89927453}
   hiddenVisual: {fileID: 477362865}
   hidePlayerMesh: 1
@@ -17301,6 +17302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b653c9cf66ee5804fa9ec2fe80fff71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  markerOutline: {fileID: 0}
   normalVisual: {fileID: 0}
   hiddenVisual: {fileID: 0}
   hidePlayerMesh: 1
@@ -20491,6 +20493,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b653c9cf66ee5804fa9ec2fe80fff71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  markerOutline: {fileID: 0}
   normalVisual: {fileID: 1538144743}
   hiddenVisual: {fileID: 383642478}
   hidePlayerMesh: 0
@@ -21941,6 +21944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b653c9cf66ee5804fa9ec2fe80fff71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  markerOutline: {fileID: 0}
   normalVisual: {fileID: 1993393844}
   hiddenVisual: {fileID: 297426477}
   hidePlayerMesh: 1
@@ -34470,7 +34474,7 @@ GameObject:
   - component: {fileID: 1001933926}
   - component: {fileID: 1001933928}
   - component: {fileID: 1001933927}
-  m_Layer: 9
+  m_Layer: 2
   m_Name: Terrace_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35107,6 +35111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b653c9cf66ee5804fa9ec2fe80fff71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  markerOutline: {fileID: 0}
   normalVisual: {fileID: 0}
   hiddenVisual: {fileID: 0}
   hidePlayerMesh: 1
@@ -39359,7 +39364,7 @@ MonoBehaviour:
   - Run
   - Running
   poseBlendSpeed: 6
-  runSwingSpeed: 10
+  runSwingSpeed: 6
   runSwingForward: 0.07
   runSwingUp: 0.05
   runSwingDown: 0.09
@@ -39442,7 +39447,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.55, b: 0.22, a: 1}
-  m_Intensity: 1.2634434
+  m_Intensity: 1.3137102
   m_Range: 3.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -44944,7 +44949,7 @@ GameObject:
   - component: {fileID: 1353200788}
   - component: {fileID: 1353200786}
   - component: {fileID: 1353200787}
-  m_Layer: 9
+  m_Layer: 2
   m_Name: Terrace_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47576,7 +47581,7 @@ MonoBehaviour:
   - Run
   - Running
   poseBlendSpeed: 6
-  runSwingSpeed: 10
+  runSwingSpeed: 6
   runSwingForward: 0.07
   runSwingUp: 0.05
   runSwingDown: 0.09
@@ -47905,7 +47910,7 @@ MonoBehaviour:
   seekRadius: 60
   seekInterval: 1.5
   firstSeekDelay: {x: 1, y: 4}
-  seekChance: 1
+  seekChance: 0.75
   cooldownAfterUse: 12
   leaveForHumanRadius: 2
   killerNearItemRadius: 5
@@ -49866,7 +49871,7 @@ MonoBehaviour:
   - {fileID: 1623164790}
   - {fileID: 2020514902}
   - {fileID: 1419513924}
-  viewDistance: 2.2
+  viewDistance: 2
   viewAngle: 100
   obstacleMask:
     serializedVersion: 2
@@ -54154,9 +54159,9 @@ MonoBehaviour:
   seekRadius: 60
   seekInterval: 1.5
   firstSeekDelay: {x: 1, y: 4}
-  seekChance: 1
+  seekChance: 0.75
   cooldownAfterUse: 10
-  leaveForHumanRadius: 1
+  leaveForHumanRadius: 2
   killerNearItemRadius: 5
   abortCollectDistance: 6
   leaveHideMinKillerDist: 6
@@ -54236,7 +54241,7 @@ MonoBehaviour:
   - Run
   - Running
   poseBlendSpeed: 6
-  runSwingSpeed: 10
+  runSwingSpeed: 6
   runSwingForward: 0.07
   runSwingUp: 0.05
   runSwingDown: 0.09
@@ -54297,6 +54302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b653c9cf66ee5804fa9ec2fe80fff71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  markerOutline: {fileID: 0}
   normalVisual: {fileID: 0}
   hiddenVisual: {fileID: 1424069294}
   hidePlayerMesh: 1
@@ -65468,7 +65474,7 @@ MonoBehaviour:
   seekRadius: 60
   seekInterval: 1.5
   firstSeekDelay: {x: 1, y: 4}
-  seekChance: 1
+  seekChance: 0.63
   cooldownAfterUse: 12
   leaveForHumanRadius: 2
   killerNearItemRadius: 5
@@ -65550,7 +65556,7 @@ MonoBehaviour:
   - Run
   - Running
   poseBlendSpeed: 6
-  runSwingSpeed: 10
+  runSwingSpeed: 6
   runSwingForward: 0.07
   runSwingUp: 0.05
   runSwingDown: 0.09
@@ -67585,6 +67591,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b653c9cf66ee5804fa9ec2fe80fff71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  markerOutline: {fileID: 197211954}
   normalVisual: {fileID: 0}
   hiddenVisual: {fileID: 2037061208}
   hidePlayerMesh: 1
@@ -68737,6 +68744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b653c9cf66ee5804fa9ec2fe80fff71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  markerOutline: {fileID: 0}
   normalVisual: {fileID: 0}
   hiddenVisual: {fileID: 648779067}
   hidePlayerMesh: 0

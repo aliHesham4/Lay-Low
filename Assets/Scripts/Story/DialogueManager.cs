@@ -139,7 +139,7 @@ public class DialogueManager : MonoBehaviour
         box = PaperUI.Rect("Dialogue Box", transform);
         box.anchorMin = box.anchorMax = new Vector2(0.5f, 0f);
         box.pivot = new Vector2(0.5f, 0f);
-        box.sizeDelta = new Vector2(860f, 150f);
+        box.sizeDelta = new Vector2(860f, 114f);
         box.anchoredPosition = new Vector2(0f, 20f);
         box.localEulerAngles = new Vector3(0f, 0f, -0.6f);
 
@@ -166,19 +166,19 @@ public class DialogueManager : MonoBehaviour
         bodyText = PaperUI.Text(box, "Text", "", 24f, PaperUI.Hex("2b2427"), false, TextAlignmentOptions.TopLeft);
         RectTransform br = bodyText.rectTransform;
         br.anchorMin = Vector2.zero; br.anchorMax = Vector2.one;
-        br.offsetMin = new Vector2(34f, 26f); br.offsetMax = new Vector2(-34f, -34f);
+        br.offsetMin = new Vector2(34f, 30f); br.offsetMax = new Vector2(-34f, -28f);
         bodyText.textWrappingMode = TextWrappingModes.Normal;
 
         hintText = PaperUI.Text(box, "Hint", "Space  ›", 15f, PaperUI.Hex("8a7a6a"), true, TextAlignmentOptions.BottomRight);
         RectTransform hr = hintText.rectTransform;
         hr.anchorMin = hr.anchorMax = new Vector2(1f, 0f); hr.pivot = new Vector2(1f, 0f);
-        hr.sizeDelta = new Vector2(160f, 24f); hr.anchoredPosition = new Vector2(-26f, 12f);
+        hr.sizeDelta = new Vector2(160f, 24f); hr.anchoredPosition = new Vector2(-26f, 8f);
 
         // bottom-left: how to skip a cutscene's conversation
         skipText = PaperUI.Text(box, "Skip", "Hold Space to skip", 15f, PaperUI.Hex("8a7a6a"), true, TextAlignmentOptions.BottomLeft);
         RectTransform sr = skipText.rectTransform;
         sr.anchorMin = sr.anchorMax = Vector2.zero; sr.pivot = Vector2.zero;
-        sr.sizeDelta = new Vector2(220f, 24f); sr.anchoredPosition = new Vector2(34f, 12f);
+        sr.sizeDelta = new Vector2(220f, 24f); sr.anchoredPosition = new Vector2(34f, 8f);
         skipText.gameObject.SetActive(false);
     }
 }

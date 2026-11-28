@@ -21,6 +21,16 @@ public class ClownIntroCutscene : MonoBehaviour
 
     void Start() { StartCoroutine(Run()); }
 
+    // stops (or lets go of) one AI family member
+    static void Hold(AIHider ai, bool hold)
+    {
+        ai.enabled = !hold;
+        NavMeshAgent a = ai.GetComponent<NavMeshAgent>();
+        if (a != null && a.enabled && a.isOnNavMesh) { a.isStopped = hold; if (hold) a.velocity = Vector3.zero; }
+        Animator an = ai.GetComponentInChildren<Animator>();
+        if (hold && an != null) an.SetFloat("Speed", 0f);
+    }
+
     IEnumerator Run()
     {
         // wait for the house under this night to load and the round card to finish
@@ -41,6 +51,11 @@ public class ClownIntroCutscene : MonoBehaviour
         foreach (Hider h in FindObjectsByType<Hider>(FindObjectsSortMode.None)) if (h.isHumanControlled) human = h;
         PlayerMovement move = human != null ? human.GetComponent<PlayerMovement>() : null;
         if (move != null) move.enabled = false;
+        // ...and the AI family: nobody moves until the clown has finished talking
+        var aiList = new System.Collections.Generic.List<AIHider>();
+        foreach (AIHider ai in FindObjectsByType<AIHider>(FindObjectsSortMode.None)) if (ai.enabled && ai.gameObject.activeInHierarchy) aiList.Add(ai);
+        AIHider[] ais = aiList.ToArray();
+        foreach (AIHider ai in ais) Hold(ai, true);
         // the round clock waits for the greeting
         RoundManager.Instance.ClockHeld = true;
 
@@ -57,6 +72,7 @@ public class ClownIntroCutscene : MonoBehaviour
         Animator anim = clown.GetComponent<Animator>();
         while (!done)
         {
+            foreach (AIHider ai in ais) if (ai != null) Hold(ai, true);
             // once out of the elevator he stands there idling until the greeting is over
             if (vision != null && vision.enabled) { vision.enabled = false; if (wander) wander.enabled = false; }
             if (vision != null && agent != null && agent.enabled)
@@ -74,6 +90,7 @@ public class ClownIntroCutscene : MonoBehaviour
         Destroy(camGO);
         if (RoundManager.Instance != null) RoundManager.Instance.ClockHeld = false;
         if (move != null && !human.IsCaught && !human.IsHidden) move.enabled = true;
+        foreach (AIHider ai in ais) if (ai != null) Hold(ai, false);
         // (if he hasn't finished walking out yet, ElevatorIntro switches him on itself)
         if (vision != null && !vision.enabled && agent != null && agent.enabled)
         {
